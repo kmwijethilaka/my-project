@@ -9,6 +9,7 @@ tasks = []
 @app.route('/')
 def index():
     return render_template('index.html', tasks=tasks)
+    print(f"Current task count: {len(tasks)}")
 
 @app.route('/add', methods=['POST'])
 def add():
