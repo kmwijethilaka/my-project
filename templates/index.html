@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do App</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4" style="max-width: 600px;">
+        <h1><b>To-Do List</b></h1>
+        <br>
+        <div class="card mb-4">
+            <div class="card-body">
+                <form action="{{ url_for('add') }}" method="POST">
+                    <div class="mb-3">
+                        <h3>Add a new task</h3>
+                        <br>
+                        <label>Task name</label>
+                        <input type="text" class="form-control" name="name" placeholder="what do you want to do?" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Description</label>
+                        <textarea class="form-control" name="description" rows="3" placeholder="tell something about the task" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                </form>
+            </div>
+        </div>
+
+        <h3>My Tasks</h3>
+        <ul class="list-group">
+            {% for i in range(tasks|length) %}
+                <li class="list-group-item">
+                    <a href="{{ url_for('show', id=i) }}">{{ tasks[i].name }}</a>
+                    <form action="{{ url_for('delete', id=i) }}" method="POST" style="margin-top: 10px;">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </li>
+            {% else %}
+                <li class="list-group-item">No tasks available.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
