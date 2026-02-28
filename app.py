@@ -3,14 +3,13 @@ from flask import Flask, render_template, request, redirect, url_for, abort
 
 app = Flask(__name__)
 
-# In-memory list to store to-do items
+# In-memory list updated to track status
 tasks = []
 
 @app.route('/')
 def index():
     return render_template('index.html', tasks=tasks)
     print(f"Total tasks in the list: {len(tasks)}")
-    
 
 @app.route('/add', methods=['POST'])
 def add():
@@ -18,7 +17,8 @@ def add():
     description = request.form.get('description')
     
     if name and description:
-        tasks.append({'name': name, 'description': description})
+        # Initialize 'done' as False for new tasks
+        tasks.append({'name': name, 'description': description, 'done': False}) [cite: 4]
         
     return redirect(url_for('index'))
 
@@ -29,6 +29,13 @@ def show(id):
         return render_template('task.html', task=task)
     else:
         abort(404, "This task doesn't exist")
+
+# New route to toggle the completion status
+@app.route('/toggle/<int:id>', methods=['POST'])
+def toggle(id):
+    if 0 <= id < len(tasks):
+        tasks[id]['done'] = not tasks[id]['done'] [cite: 4]
+    return redirect(url_for('index'))
 
 @app.route('/delete/<int:id>', methods=['POST'])
 def delete(id):
