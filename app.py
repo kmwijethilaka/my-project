@@ -9,7 +9,7 @@ tasks = []
 @app.route('/')
 def index():
     return render_template('index.html', tasks=tasks)
-    print(f"Total tasks in the list: {len(tasks)}")
+    print(f"Total tasks in the list: {len(tasks)}")   
     
 
 @app.route('/add', methods=['POST'])
@@ -30,11 +30,12 @@ def show(id):
     else:
         abort(404, "This task doesn't exist")
 
+#method to delete a task based on its index in the list
 @app.route('/delete/<int:id>', methods=['POST'])
 def delete(id):
     if id >= 0 and id < len(tasks):
         tasks.pop(id)
-    return redirect(url_for('index'))
+    return redirect(url_for('index')) 
 
 if __name__ == '__main__':
     app.run(debug=True)
